@@ -1,0 +1,70 @@
+body { --own-background: #FFD83D; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: auto;
+  padding: max(32px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+}
+header { padding-inline: 12px; }
+.logo { width: 140px; }
+.face { width: calc(100% + 36px); margin: 18px -18px 0; overflow: visible; }
+.tagline { padding: 16px 12px 24px; font-size: clamp(34px, 10vw, 44px); line-height: 1; letter-spacing: -.035em; }
+.links { display: grid; gap: 7px; }
+.link {
+  min-height: 62px;
+  padding: 10px 24px;
+  border: 2.5px solid var(--button);
+  border-radius: var(--radius);
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+}
+[data-buttons="filled"] .link { background: var(--button); color: var(--button-text); }
+[data-buttons="soft"] .link { background: color-mix(in srgb, var(--button) 13%, transparent); border-color: transparent; }
+body .link.featured { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+footer { margin-top: auto; padding: 26px 12px 0; }
+.icons { margin: 12px -12px 0; }
+.handle { margin-top: 6px; font-weight: 700; }
+
+/* Mino's face */
+.happy { opacity: 0; }
+.glint { transform: translate(var(--gx, -2px), var(--gy, 11px)); }
+.look { transform: translate(var(--lx, 0px), var(--ly, 2px)); }
+.eye { transform-box: fill-box; transform-origin: center; }
+.pleased .open { opacity: 0; }
+.pleased .happy { opacity: 1; }
+.reacts .glint, .reacts .look { transition: transform .22s cubic-bezier(.2, .8, .3, 1); }
+.reacts .link { transition: background-color .16s, color .16s; }
+@media (hover: hover) {
+  .link:not(.featured):hover { background: color-mix(in srgb, var(--button) 12%, transparent); }
+  [data-buttons="filled"] .link:not(.featured):hover { background: color-mix(in srgb, var(--button) 86%, var(--button-text)); }
+}
+.idles .eye { animation: blink 6.5s 3s infinite; }
+.entrance:not(.idles) .eye { animation: wake .7s .15s backwards; }
+.entrance.idles .eye { animation: wake .7s .15s backwards, blink 6.5s 3s infinite; }
+@keyframes wake { 0%, 45% { transform: scaleY(.06); } 70% { transform: scaleY(1.08); } 100% { transform: none; } }
+@keyframes blink { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(.06); } }
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(48px, 7vw, 120px);
+    max-width: 1240px;
+    padding: 48px 56px;
+  }
+  header { grid-column: 1 / -1; padding: 0; }
+  .logo { width: 172px; }
+  .face { grid-area: 2 / 1; width: 100%; margin: clamp(16px, 6vh, 70px) 0 0; }
+  .tagline { grid-area: 3 / 1; padding: 20px 0 0; font-size: clamp(46px, 5vw, 66px); }
+  nav { grid-area: 2 / 2 / 4 / 3; align-self: center; }
+  .links { gap: 10px; }
+  .link { min-height: 72px; padding-inline: 30px; font-size: 24px; }
+  footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; padding: 40px 0 0; align-self: end; }
+  .icons, .handle { margin: 0; }
+  .handle { margin-left: auto; }
+}

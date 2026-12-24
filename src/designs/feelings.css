@@ -1,0 +1,58 @@
+body { --own-background: #FAF9F5; }
+main { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+header { padding: max(32px, env(safe-area-inset-top)) 26px 0; }
+.logo { width: 158px; }
+.tagline { padding: 10px 26px 24px; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; }
+nav { flex: 1; display: grid; }
+.links { display: flex; flex-direction: column; }
+.links li { flex: 1 0 auto; display: grid; min-height: 124px; }
+.links li:has(.featured) { flex-grow: 1.5; min-height: 164px; }
+.link {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 26px;
+  border-radius: var(--radius);
+  background: var(--band);
+  color: var(--on-band);
+  font-size: 25px;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+}
+.link span { max-width: 52%; }
+.featured { font-size: 30px; }
+.spot { position: absolute; inset: 0; container-type: size; }
+.link .mino {
+  --w: clamp(230px, 200cqh, 380px);
+  position: absolute;
+  top: calc(var(--w) * -.1);
+  right: calc(max(24cqw, 88px) - var(--w) / 2);
+  width: var(--w);
+  height: auto;
+}
+.reacts .link .mino { transition: transform .32s cubic-bezier(.3, 1.5, .5, 1); }
+.reacts .link:active .mino, .reacts .link:focus-visible .mino { transform: translateY(-9px) rotate(-3deg); }
+@media (hover: hover) { .reacts .link:hover .mino { transform: translateY(-9px) rotate(-3deg); } }
+.link:focus-visible { outline-offset: -6px; }
+.entrance .link .mino { animation: pop .6s calc(.1s + var(--i) * .09s) cubic-bezier(.3, 1.35, .5, 1) backwards; }
+@keyframes pop { from { transform: translateY(100cqh); } }
+footer { padding: 20px 26px max(28px, env(safe-area-inset-bottom)); }
+.description { max-width: 34ch; }
+.icons { margin: 10px -12px 0; }
+.handle { margin-top: 10px; font-weight: 700; }
+
+@media (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(330px, 34vw) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+  header { padding: 56px 48px 0; }
+  .logo { width: 210px; }
+  .tagline { padding: 34px 48px 0; font-size: clamp(34px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.035em; }
+  nav { grid-area: 1 / 2 / 4 / 3; }
+  .link { padding-inline: 48px; font-size: 32px; gap: 22px; }
+  .link .icon { width: 30px; height: 30px; }
+  .featured { font-size: 42px; }
+  .link .mino { --w: clamp(230px, 200cqh, 520px); }
+  footer { align-self: end; padding: 24px 48px 48px; }
+}

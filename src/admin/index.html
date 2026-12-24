@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-repository="{{repository}}" data-branch="{{branch}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Edit the Mindling page</title>
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<main id="sign-in" class="sign-in" hidden>
+  <img src="../assets/mino/curious.svg" alt="" width="640" height="540">
+  <h1>Edit your page</h1>
+  <p>Sign in with a GitHub key that can only change this website.</p>
+  <form id="sign-in-form">
+    <label for="key">GitHub key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…">
+    <label class="check"><input id="remember" type="checkbox"> Stay signed in on this device</label>
+    <button class="primary">Sign in</button>
+    <p id="sign-in-message" class="message" role="alert"></p>
+  </form>
+  <details>
+    <summary>How to get a key</summary>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=Mindling+link+page&amp;description=Edit+the+link+page&amp;target_name={{owner}}&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Open GitHub’s key page</a>. The name and permission are filled in for you.</li>
+      <li>Check that <b>Resource owner</b> is <b>{{owner}}</b>.</li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then pick <b>{{repository}}</b>.</li>
+      <li>Choose <b>Generate token</b>, copy it and paste it above.</li>
+    </ol>
+    <p>The key is kept in this browser and sent only to GitHub. Don’t share it. You can delete it on GitHub at any time.</p>
+  </details>
+</main>
+
+<div id="editor" class="editor" hidden>
+  <header class="top">
+    <img src="../assets/brand/symbol.svg" alt="" width="34" height="34">
+    <h1>Edit your page</h1>
+    <a id="view" href="../" target="_blank" rel="noopener">View site</a>
+    <a id="history" target="_blank" rel="noopener" href="https://github.com/{{repository}}/commits/{{branch}}/site.config.json">Past versions</a>
+    <button id="sign-out" type="button" class="plain">Sign out</button>
+  </header>
+  <div class="tabs" role="group" aria-label="Choose a view">
+    <button type="button" data-view="edit" aria-pressed="true">Edit</button>
+    <button type="button" data-view="preview" aria-pressed="false">Preview</button>
+  </div>
+  <form id="fields" autocomplete="off"></form>
+  <section class="preview" aria-label="Preview">
+    <div class="sizes" role="group" aria-label="Preview size">
+      <button type="button" data-size="phone" aria-pressed="true">Phone</button>
+      <button type="button" data-size="desktop" aria-pressed="false">Desktop</button>
+    </div>
+    <div id="stage" class="stage" data-size="phone"></div>
+  </section>
+  <footer class="save">
+    <p id="status" role="status"></p>
+    <button id="discard" type="button" class="plain" disabled>Discard</button>
+    <button id="publish" type="button" class="primary" disabled>Publish</button>
+  </footer>
+</div>
+<noscript><p>The editor needs JavaScript.</p></noscript>
+</body>
+</html>
