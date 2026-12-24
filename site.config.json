@@ -1,5 +1,5 @@
 {
-  "design": "face",
+  "design": "house",
   "github": {
     "repository": "mindlingstudio/mindlingstudio.github.io",
     "branch": "main"
@@ -30,14 +30,53 @@
     "idle": true
   },
   "links": [
-    { "label": "YouTube", "url": "https://www.youtube.com/@mindlingstudio", "icon": "youtube", "show": "button", "featured": true, "color": "#A99AFF", "pose": "thinking" },
-    { "label": "TikTok", "url": "https://www.tiktok.com/@mindlingstudio", "icon": "tiktok", "show": "button", "featured": false, "color": "#64E3BF", "pose": "searching" },
-    { "label": "Instagram", "url": "https://www.instagram.com/mindlingstudio/", "icon": "instagram", "show": "button", "featured": false, "color": "#FF89A6", "pose": "inbox" },
-    { "label": "Facebook", "url": "https://www.facebook.com/mindlingstudio", "icon": "facebook", "show": "button", "featured": false, "color": "#10141E", "pose": "delighted" }
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@mindlingstudio",
+      "icon": "youtube",
+      "show": "button",
+      "featured": true,
+      "color": "#A99AFF",
+      "pose": "thinking"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@mindlingstudio",
+      "icon": "tiktok",
+      "show": "button",
+      "featured": false,
+      "color": "#64E3BF",
+      "pose": "searching"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/mindlingstudio/",
+      "icon": "instagram",
+      "show": "button",
+      "featured": false,
+      "color": "#FF89A6",
+      "pose": "inbox"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/mindlingstudio",
+      "icon": "facebook",
+      "show": "button",
+      "featured": false,
+      "color": "#10141E",
+      "pose": "delighted"
+    }
   ],
   "designs": {
     "house": {
-      "background": { "type": "design", "color": "#10141E", "from": "#0A0F22", "to": "#5B4A86", "angle": 180, "image": "" },
+      "background": {
+        "type": "design",
+        "color": "#10141E",
+        "from": "#0A0F22",
+        "to": "#5B4A86",
+        "angle": 180,
+        "image": ""
+      },
       "logo": "onDark",
       "text": "#FAF9F5",
       "tagline": "#FFD83D",
@@ -49,7 +88,14 @@
       "radius": 5
     },
     "face": {
-      "background": { "type": "design", "color": "#FFD83D", "from": "#FFE454", "to": "#FFBF14", "angle": 180, "image": "" },
+      "background": {
+        "type": "design",
+        "color": "#FFD83D",
+        "from": "#FFE454",
+        "to": "#FFBF14",
+        "angle": 180,
+        "image": ""
+      },
       "logo": "onLight",
       "text": "#10141E",
       "tagline": "#10141E",
@@ -61,7 +107,14 @@
       "radius": 32
     },
     "feelings": {
-      "background": { "type": "design", "color": "#FAF9F5", "from": "#FAF9F5", "to": "#A99AFF", "angle": 180, "image": "" },
+      "background": {
+        "type": "design",
+        "color": "#FAF9F5",
+        "from": "#FAF9F5",
+        "to": "#A99AFF",
+        "angle": 180,
+        "image": ""
+      },
       "logo": "onLight",
       "text": "#10141E",
       "tagline": "#10141E",
